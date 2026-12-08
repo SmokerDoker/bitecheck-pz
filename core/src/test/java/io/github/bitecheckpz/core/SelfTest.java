@@ -384,6 +384,28 @@ public final class SelfTest {
             }
             expect(Scanner.scan(jar).hasHardFindings(), true);
         });
+        run("scanner: a class file or archive under another name is hard, and its class is found", () -> {
+            byte[] clean;
+            try (var in = SelfTest.class.getResourceAsStream("/io/github/bitecheckpz/core/fixtures/CleanMod.class")) {
+                clean = in.readAllBytes();
+            }
+            Path jar = Files.createTempFile("bcz-hidden", ".jar");
+            try (var zip = new java.util.zip.ZipOutputStream(Files.newOutputStream(jar))) {
+                zip.putNextEntry(new java.util.zip.ZipEntry("shadows/data/Thing.dat"));
+                zip.write(clean);
+                zip.closeEntry();
+                zip.putNextEntry(new java.util.zip.ZipEntry("assets/readme.txt"));
+                zip.write(new byte[] {0x50, 0x4B, 0x03, 0x04, 0});
+                zip.closeEntry();
+            }
+            Scanner.Report r = Scanner.scan(jar);
+            expect(r.hardRules().contains("hidden-class"), true);
+            expect(r.hardRules().contains("nested-archive"), true);
+            expect(Scanner.declaredClasses(jar),
+                    java.util.Map.of("shadows/data/Thing.dat", "io/github/bitecheckpz/core/fixtures/CleanMod"));
+            expect(Scanner.declaredClasses(jarOf("CleanMod")).values().stream().toList(),
+                    List.of("io/github/bitecheckpz/core/fixtures/CleanMod"));
+        });
         run("index: generated index matches the verifier and round trips", () -> {
             Fixture f = Fixture.create();
             Files.writeString(f.dir.resolve("registry/blocklist.toml"), "[blocked]\n" + "ab".repeat(32) + " = \"bad\"\n");

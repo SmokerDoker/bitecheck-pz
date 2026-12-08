@@ -104,6 +104,9 @@ public final class Main {
                   Check that every class in a jar is declared in the source code. Exit 15 if not.
               bcz jar-compare <built.jar> <workshop.jar>
                   CI, workshop releases: both jars have the same files (manifest aside). Exit 1 if not.
+              bcz game-classes <mod.jar> <projectzomboid.jar>
+                  CI: list classes of the game in a mod jar, found by content, whatever the entry is
+                  called. Exit 1 if there are any.
               bcz verify <jar> [--registry <dir>] [--registry-key <public-key>]
                   Check a mod jar against the registry.
                   Exit codes: 0 verified, 10 unverified, 11 flagged, 12 blocked, 13 invalid.
@@ -163,6 +166,7 @@ public final class Main {
                 case "release-info" -> releaseInfo(parsed, out);
                 case "source-check" -> sourceCheck(parsed, out);
                 case "jar-compare" -> jarCompare(parsed, out);
+                case "game-classes" -> gameClasses(parsed, out);
                 case "site" -> site(parsed, out);
                 case "status" -> ModCommands.status(parsed, out);
                 case "inspect" -> ModCommands.inspect(parsed, out);
@@ -531,6 +535,29 @@ public final class Main {
             return OK;
         }
         differences.forEach(d -> out.println("  " + d));
+        return ERROR;
+    }
+
+    private static int gameClasses(Args a, PrintStream out) throws IOException, UsageException {
+        Path mod = Path.of(a.positional(0, "mod.jar"));
+        Path game = Path.of(a.positional(1, "projectzomboid.jar"));
+        java.util.Set<String> gameClasses = new java.util.HashSet<>();
+        try (var zip = new java.util.zip.ZipFile(game.toFile())) {
+            zip.stream().map(java.util.zip.ZipEntry::getName).filter(n -> n.endsWith(".class"))
+                    .forEach(n -> gameClasses.add(n.substring(0, n.length() - ".class".length())));
+        }
+        List<String> bundled = new ArrayList<>();
+        io.github.bitecheckpz.core.Scanner.declaredClasses(mod).forEach((entry, declared) -> {
+            if (gameClasses.contains(declared)) {
+                bundled.add(declared.replace('/', '.') + (entry.equals(declared + ".class") ? "" : " (as " + entry + ")"));
+            }
+        });
+        if (bundled.isEmpty()) {
+            out.println("No classes of the game");
+            return OK;
+        }
+        out.println(bundled.size() + (bundled.size() == 1 ? " class" : " classes") + " of the game, e.g. " + bundled.get(0));
+        bundled.forEach(b -> out.println("  " + b));
         return ERROR;
     }
 

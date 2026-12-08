@@ -26,9 +26,9 @@ Yes. `src/zombie/` holds three game classes:
 (`GameServerWorkshopItems`, `$ItemQuery`, `PlayerDB`, `$IPlayerStore`, `$PlayerData`, `$SQLPlayerStore`,
 `ServerPlayerDB`, `$NetworkCharacterData`), and **moves them into the jar as
 `com/druid/hostunstuck/shadows/zombie/**/<Name>.class.bin`**. So the jar contains no `zombie/*.class` entry, and CI's
-check (it compares `.class` entry names with the game jar) would not fail, but the jar carries 8 compiled game classes
-under another name. The scanner treats every `.class.bin` as a hard `nested-archive` finding and does not scan its
-contents. `build.sh` also copies `src/zombie` (the decompiled source) into the Workshop item (`42/src/`).
+check at the time of this review (it compared `.class` entry names with the game jar) would not have failed, but the jar
+carries 8 compiled game classes under another name. CI now finds game classes by content (`bcz game-classes`), so this
+build fails, and the scanner reports each of them as a hard `hidden-class` finding. `build.sh` also copies `src/zombie` (the decompiled source) into the Workshop item (`42/src/`).
 
 Method names and string literals of the two decompiled copies match the local 42.22 classes (no added SQL, paths or
 strings; the only foreign reference is `NetworkBufferSize.bytes()` at `PlayerDB.java:555` and `ServerPlayerDB.java:366`).
@@ -74,7 +74,7 @@ only run by `build.sh`), `LuaApi`.
 |---|---|---|---|
 | `Inject` | `ProcessBuilder` | hard: process | starts the co-op server, same command as vanilla plus `-javaagent` |
 | `ServerAgent` | `java.lang.instrument` | hard: unsafe | `ClassFileTransformer` replacing 8 game classes |
-| `shadows/**/*.class.bin` (8) | nested archive | hard: nested-archive | compiled game classes, not scanned |
+| `shadows/**/*.class.bin` (8) | class files under another name | hard: hidden-class | compiled game classes, not scanned |
 | `Inject` | `privateLookupIn`, `VarHandle`, `MethodHandle` on `CoopMaster` | soft: reflection | private fields/methods listed above, constant names |
 | `Inject` | string `-adminpassword` | soft: strings | the vanilla command-line flag |
 | `HashGate` | `java.net.URL` (`openStream` of `getSystemResources`) | soft: network | reads game class files from the class path (jar: URLs) |
@@ -105,14 +105,14 @@ only through the replaced player-save classes: their characters may be saved wit
 ## Blockers (why no registry entry)
 
 1. **Game classes in the jar.** The jar would contain 8 compiled game classes (two of them from CFR-decompiled game
-   source) under `.class.bin` names. That defeats the intent of CI's game-class check, ships game bytecode the scanner
-   cannot read (8 hard `nested-archive` findings), and redistributes decompiled The Indie Stone code in the repository,
+   source) under `.class.bin` names. CI's game-class check fails on them, they ship game bytecode the scanner
+   cannot read (8 hard `hidden-class` findings), and the mod redistributes decompiled The Indie Stone code in the repository,
    in the jar and in the Workshop item (`42/src/zombie`) under the mod's MIT license.
 2. **No committed jar**, so not `published`; a `workshop` release would need a build command that reproduces
    `build.sh` (Windows paths, `;` class path, `cygpath`; the hash files come from the builder's `projectzomboid.jar`).
    The jar embeds SHA-256 values of the game classes it was built against (42.22.2 on the author's machine), so CI's
    rebuild only matches the Workshop jar if the dedicated-server jar CI downloads has byte-identical classes.
-3. **Hard findings** (process, instrumentation, nested archives) would each need a trusted reviewer's exception.
+3. **Hard findings** (process, instrumentation, hidden classes) would each need a trusted reviewer's exception.
 
 What would unblock it: the author drops the bundled game classes (e.g. ZombieBuddy patches applied in the child server,
 or transforming only the needed methods of the vanilla bytes), so that only the mod's own code is in the jar and in the
