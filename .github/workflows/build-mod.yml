@@ -212,8 +212,6 @@ jobs:
           mkdir out
           : > out/sha256.txt
           if [ -n "${PZ_GAME_DIR:-}" ]; then
-            # the game is compileOnly: its classes must never end up in (and be published with) a mod jar
-            unzip -Z1 "$PZ_GAME_DIR/java/projectzomboid.jar" | grep '\.class$' | sort -u > "$RUNNER_TEMP/game-classes.txt"
             cp "$RUNNER_TEMP/game.txt" out/game.txt
           fi
           i=0
@@ -221,11 +219,11 @@ jobs:
             test -f "src/$artifact" || { echo "::error::artifact $artifact not found"; exit 1; }
             cp "src/$artifact" "out/$i.jar"
             if [ -n "${PZ_GAME_DIR:-}" ]; then
-              { unzip -Z1 "out/$i.jar" | grep '\.class$' || true; } | sort -u \
-                | comm -12 - "$RUNNER_TEMP/game-classes.txt" > "$RUNNER_TEMP/bundled.txt"
-              if [ -s "$RUNNER_TEMP/bundled.txt" ]; then
+              # The game is compileOnly: its classes must never end up in (and be published with) a mod
+              # jar. Found by content, so renamed copies (e.g. shadows/zombie/X.class.bin) count too.
+              if ! tools/cli/build/install/bcz/bin/bcz game-classes "out/$i.jar" "$PZ_GAME_DIR/java/projectzomboid.jar" > "$RUNNER_TEMP/bundled.txt"; then
                 rm -rf out
-                echo "::error::$artifact contains $(wc -l < "$RUNNER_TEMP/bundled.txt") classes of the game, which must be compileOnly, e.g. $(sed -n 1p "$RUNNER_TEMP/bundled.txt")"
+                echo "::error::$artifact contains $(sed -n 1p "$RUNNER_TEMP/bundled.txt"), which must be compileOnly"
                 exit 1
               fi
             fi

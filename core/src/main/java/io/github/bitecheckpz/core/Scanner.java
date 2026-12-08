@@ -7,8 +7,10 @@ import java.io.InputStream;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
@@ -20,7 +22,8 @@ import java.util.zip.ZipFile;
  * and methods, and string constants. It does not execute anything. It sorts, it does not decide:
  * <ul>
  *   <li>{@link Severity#HARD} findings (process start, native code, runtime code loading, Unsafe,
- *       nested archives, heavy obfuscation) block a release automatically.</li>
+ *       nested archives, class files under another name, heavy obfuscation) block a release
+ *       automatically.</li>
  *   <li>{@link Severity#SOFT} findings (network, file access, reflection, …) must be explained in
  *       every review.</li>
  * </ul>
@@ -141,6 +144,52 @@ public final class Scanner {
     private static final Set<String> NATIVE_SUFFIXES = Set.of(".dll", ".so", ".dylib", ".jnilib", ".exe");
     private static final Set<String> ARCHIVE_SUFFIXES = Set.of(".jar", ".zip", ".war", ".class.bin");
 
+    private static final int CLASS_MAGIC = 0xCAFEBABE;
+    private static final int ZIP_MAGIC = 0x504B0304;
+
+    /** The first four bytes of an entry, big-endian; 0 if it is shorter. */
+    private static int magic(ZipFile zip, ZipEntry entry) throws IOException {
+        try (InputStream in = zip.getInputStream(entry)) {
+            byte[] b = in.readNBytes(4);
+            return b.length < 4 ? 0
+                    : (b[0] & 0xFF) << 24 | (b[1] & 0xFF) << 16 | (b[2] & 0xFF) << 8 | (b[3] & 0xFF);
+        }
+    }
+
+    /**
+     * Every entry that is a class file, whatever its name, mapped to the class it declares (internal
+     * name, e.g. {@code zombie/Lua/LuaManager}). Entries that start like a class file but cannot be
+     * parsed are left out; {@link #scan} reports them.
+     */
+    public static Map<String, String> declaredClasses(Path jar) throws IOException {
+        Map<String, String> declared = new LinkedHashMap<>();
+        try (ZipFile zip = new ZipFile(jar.toFile())) {
+            if (zip.size() > MAX_ENTRIES) {
+                throw new IOException("too many entries in " + jar);
+            }
+            var entries = zip.entries();
+            while (entries.hasMoreElements()) {
+                ZipEntry entry = entries.nextElement();
+                if (entry.isDirectory() || magic(zip, entry) != CLASS_MAGIC) {
+                    continue;
+                }
+                byte[] bytes;
+                try (InputStream in = zip.getInputStream(entry)) {
+                    bytes = in.readNBytes((int) MAX_CLASS_BYTES + 1);
+                }
+                try {
+                    String name = ConstantPool.read(bytes).thisClass;
+                    if (name != null) {
+                        declared.put(entry.getName(), name);
+                    }
+                } catch (IOException e) {
+                    // not parseable: scan() reports it as obfuscation or hidden-class
+                }
+            }
+        }
+        return declared;
+    }
+
     public static Report scan(Path jar) throws IOException {
         List<Finding> findings = new ArrayList<>();
         Set<String> seen = new LinkedHashSet<>();
@@ -157,6 +206,20 @@ public final class Scanner {
                 String lower = name.toLowerCase(Locale.ROOT);
                 if (entry.isDirectory()) {
                     continue;
+                }
+                if (!lower.endsWith(".class")) {
+                    // Judged by content, not by name: a class file or an archive renamed to look like data.
+                    int magic = magic(zip, entry);
+                    if (magic == CLASS_MAGIC) {
+                        add(findings, seen, new Finding(Severity.HARD, "hidden-class", name,
+                                "is a class file (or a native binary) under another name"));
+                        continue;
+                    }
+                    if (magic == ZIP_MAGIC) {
+                        add(findings, seen, new Finding(Severity.HARD, "nested-archive", name,
+                                "contains another archive that cannot be reviewed in place"));
+                        continue;
+                    }
                 }
                 if (NATIVE_SUFFIXES.stream().anyMatch(lower::endsWith)) {
                     add(findings, seen, new Finding(Severity.HARD, "native", name, "contains a native binary"));
@@ -370,6 +433,8 @@ public final class Scanner {
         final Set<String> descriptors = new LinkedHashSet<>();
         /** The class's direct superclass (internal name), or null. */
         String superClass;
+        /** The class the file declares (internal name), or null. */
+        String thisClass;
 
         static ConstantPool read(byte[] bytes) throws IOException {
             DataInputStream in = new DataInputStream(new ByteArrayInputStream(bytes));
@@ -434,7 +499,10 @@ public final class Scanner {
             }
             try {
                 in.readUnsignedShort(); // access flags
-                in.readUnsignedShort(); // this class
+                int thisIndex = in.readUnsignedShort();
+                if (thisIndex > 0 && thisIndex < count && classNameIndex[thisIndex] != 0) {
+                    pool.thisClass = at(utf8, classNameIndex[thisIndex]);
+                }
                 int superIndex = in.readUnsignedShort();
                 if (superIndex > 0 && superIndex < count && classNameIndex[superIndex] != 0) {
                     pool.superClass = at(utf8, classNameIndex[superIndex]);
