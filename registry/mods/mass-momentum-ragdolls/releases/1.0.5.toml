@@ -1,0 +1,17 @@
+mod = "mass-momentum-ragdolls"
+version = "1.0.5"
+commit = "f3868a456c9c0f7bba4f60e4d715481833b2c45c"
+
+# Tag v1.0.5. build.sh builds both mods of the Workshop item: main code with javac 17 (JDK17, here the
+# release's microsoft-17), NativePatch with javac 25 (JDK, the runner's preinstalled $JAVA_HOME_25_X64).
+[build]
+type = "workshop"
+workshop_id = "3810710740"
+jdk = "microsoft-17"
+command = "JDK=\"$JAVA_HOME_25_X64/bin\" JDK17=\"$JAVA_HOME/bin\" ZB_JAR=\"$ZOMBIEBUDDY_JAR\" bash build.sh"
+artifacts = ["mods/LabRagdollMP/42/media/java/LabRagdollMP.jar"]
+workshop_artifacts = ["mods/LabRagdollMP/42/media/java/LabRagdollMP.jar"]
+
+[compat]
+project_zomboid = ">=42.21, <43"
+zombiebuddy = ">=2.3.2"

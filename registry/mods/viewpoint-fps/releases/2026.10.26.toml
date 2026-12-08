@@ -1,0 +1,7 @@
+mod = "viewpoint-fps"
+version = "2026.10.26"
+commit = "22d70bbcbd05ca17770c9d7f68d81d8536a3dd0c"
+
+[build]
+type = "published"
+artifacts = ["42/media/java/client/build/libs/vpfps.jar"]

@@ -1,0 +1,12 @@
+mod = "zombie-sync-mp"
+version = "1.1.2"
+commit = "bc0422079a941295b674c8444ac7e2c4c7006cbc"
+
+# Tag v1.1.2. The jar committed in the release commit (built by tools/build.sh with javac --release 25).
+[build]
+type = "published"
+artifacts = ["42/media/java/ZombieSyncMP.jar"]
+
+[compat]
+project_zomboid = ">=42.21, <43"
+zombiebuddy = ">=2.3.4"

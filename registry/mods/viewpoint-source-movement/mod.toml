@@ -1,0 +1,8 @@
+id = "viewpoint-source-movement"
+name = "Source Movement for Viewpoint"
+author = "ranoutofnames"
+publisher = "smokerdoker"
+source = "https://github.com/ranoutofnames/ViewpointSourceMovement"
+license = "MIT"
+workshop_id = "3811141563"
+status = "pending"

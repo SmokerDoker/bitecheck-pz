@@ -1,0 +1,8 @@
+id = "zombie-sync-mp"
+name = "ZombieSync MP"
+author = "druid (druidqwerty)"
+publisher = "smokerdoker"
+source = "https://github.com/druidqwerty/ZombieSyncMP"
+license = "MIT"
+workshop_id = "3827946115"
+status = "pending"

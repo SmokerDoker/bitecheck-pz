@@ -1,0 +1,15 @@
+mod = "viewpoint-source-movement"
+version = "42.22-fix"
+commit = "e271212497e000fa3f420d4feec80bcf57564c5f"
+
+[build]
+type = "workshop"
+workshop_id = "3811141563"
+jdk = "temurin-25"
+command = "mkdir -p build/classes mod/ViewpointSourceMovement/42/media/java && javac --release 17 -proc:none -nowarn -cp \"$PZ_GAME_DIR/java/projectzomboid.jar:$ZOMBIEBUDDY_JAR\" -d build/classes src/sourcemove/*.java && cd build/classes && jar --create --date=2026-11-10T00:00:00Z --file ../../mod/ViewpointSourceMovement/42/media/java/SourceMovement.jar $(find sourcemove -name '*.class' | LC_ALL=C sort)"
+artifacts = ["mod/ViewpointSourceMovement/42/media/java/SourceMovement.jar"]
+workshop_artifacts = ["mods/ViewpointSourceMovement/42/media/java/SourceMovement.jar"]
+
+[compat]
+project_zomboid = ">=42.22, <43"
+zombiebuddy = ">=2.3"

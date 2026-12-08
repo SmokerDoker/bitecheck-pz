@@ -1,0 +1,8 @@
+id = "viewpoint-fps"
+name = "Viewpoint FPS Optimization"
+author = "mycansever"
+publisher = "smokerdoker"
+source = "https://github.com/mycansever/ViewpointFPS"
+license = "MIT"
+workshop_id = ""
+status = "pending"

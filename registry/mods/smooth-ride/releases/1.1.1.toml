@@ -1,0 +1,12 @@
+mod = "smooth-ride"
+version = "1.1.1"
+commit = "818b9246f964eb6a14b7d150115223140145ab2e"
+
+# Tag v1.1.1. The jar committed in the release commit (built by tools/build.sh with javac --release 25).
+[build]
+type = "published"
+artifacts = ["42/media/java/SmoothRide.jar"]
+
+[compat]
+project_zomboid = ">=42.21, <43"
+zombiebuddy = ">=2.3.4"

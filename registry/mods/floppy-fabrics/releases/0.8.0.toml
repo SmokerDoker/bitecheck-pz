@@ -1,0 +1,21 @@
+mod = "floppy-fabrics"
+version = "0.8.0"
+commit = "c4621b9f201d32a4bebc66a8d86845def8dca1d3"
+
+# Tag workshop/v0.8.0. Built with a checksum-pinned Gradle 9.5.0 (the version in the repository's
+# gradle-wrapper.properties) instead of ./gradlew, so the wrapper's unpinned distribution download is
+# not used. The game jar and ZombieBuddy are compile-only, passed as the properties pz-adapter/build.gradle
+# reads. The jar bundles cloth-core; cloth-demo, the tests and the verify source set are not in it.
+# The build applies the Gradle plugin io.github.zed-0xff.zb-gradle-plugin 1.0.3 (from the Gradle Plugin
+# Portal); its jar signing is switched off in this commit (zbsSigningPaused = true).
+[build]
+type = "workshop"
+workshop_id = "3842366760"
+jdk = "temurin-25"
+command = "T=\"$(mktemp -d)\" && curl -sSfLo \"$T/gradle.zip\" https://services.gradle.org/distributions/gradle-9.5.0-bin.zip && echo \"553c78f50dafcd54d65b9a444649057857469edf836431389695608536d6b746  $T/gradle.zip\" | sha256sum -c - && unzip -q \"$T/gradle.zip\" -d \"$T\" && \"$T/gradle-9.5.0/bin/gradle\" --no-daemon -q :pz-adapter:jar -PpzInstallDir=\"$PZ_GAME_DIR/java\" -PzombieBuddyJar=\"$ZOMBIEBUDDY_JAR\""
+artifacts = ["pz-adapter/build/libs/FloppyFabrics.jar"]
+workshop_artifacts = ["mods/FloppyFabrics/42/media/java/client/FloppyFabrics.jar"]
+
+[compat]
+project_zomboid = ">=42.21, <43"
+zombiebuddy = ">=2.3.4"
