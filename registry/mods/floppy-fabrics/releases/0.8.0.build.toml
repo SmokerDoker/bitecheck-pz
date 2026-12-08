@@ -1,0 +1,11 @@
+# Build record written by CI. Signed by the registry key.
+mod = "floppy-fabrics"
+version = "0.8.0"
+method = "workshop"
+release_sha256 = "a7aa65603309bdb360109d71ab701f3ffa52aabd015f1ef037bd33a13f80fac8"
+artifact_paths = ["mods/FloppyFabrics/42/media/java/client/FloppyFabrics.jar"]
+artifact_sha256 = ["1ba195847b170cb7e467aab4c1e36e7c18f8d1c71af741c1909841c345943eae"]
+built_at = "2026-12-08T06:12:24Z"
+builders = ["github-ubuntu-24.04", "github-ubuntu-22.04"]
+scan_sha256 = "029e27185611c5b5c97e1b953e79db1483aaebc0c280dd90c0c6b0b852b34be3"
+hard_findings = ["unsafe"]
