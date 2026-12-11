@@ -1,0 +1,8 @@
+mod = "smooth-ride"
+version = "1.1.1"
+build_sha256 = "9f9085b413a7d5d940b1e98f1517d6deb34566ee2124ce818943f00ebd7e852e"
+reviewer = "smokerdoker"
+verdict = "approve"
+scope = "full"
+reviewed_at = "2026-12-11T13:52:07Z"
+notes = "Full review of the source at v1.1.1 (8 files); jar matches the CI build record. Files: SmoothRide.properties in the game's cache dir (fallback ~/Zomboid) and an opt-in CSV trace in <cachedir>/Logs (fixed name, no size cap; Lua can switch it on). Reflection: privateLookupIn on VehicleInterpolationData (18 constant fields, read) and BaseVehicle (networkUpdated, limitPhysicSend: send period); a self-test builds a throwaway VehicleInterpolation via its private constructor. Lua: SmoothRide_status/get/set with fixed keys and clamped values. MP: client-only, no new packets; the driver sends physics every 33 ms instead of 150 ms. Correctness: private game fields break with game updates (falls back to vanilla)."
