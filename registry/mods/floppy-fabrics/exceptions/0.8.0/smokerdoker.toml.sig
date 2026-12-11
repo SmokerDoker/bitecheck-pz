@@ -1,0 +1,4 @@
+bitecheck-signature-v1
+key-id: 0e851eed1114101d
+file-sha256: 00945209de71acfa60182c846af75da15a70c820410db80cfdf0eef15013e2d5
+signature: v06rMzfGtBn7kdig+C6JDXuxKSx/gmj8ll5hWzZgXbVotqqiBmp4neWaCnGifB9DGMh90aPM/uKut+ybCZbyAQ==

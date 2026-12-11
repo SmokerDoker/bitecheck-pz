@@ -1,0 +1,7 @@
+# A trusted reviewer accepts the scanner's hard findings of this release.
+mod = "floppy-fabrics"
+version = "0.8.0"
+build_sha256 = "9dc1cc902d6e6072dc4718ae5979e2bde5eefd726b2b2ae5faeb12b0f3fbd080"
+reviewer = "smokerdoker"
+rules = ["unsafe"]
+reason = "LayerGuard takes ZombieBuddy's Instrumentation (static field found by type in 4 constant ZB classes) only to call retransformClasses(FBORenderCell.class), at most once per session when its own layer hook stopped running; no own bytecode, no other classes."
