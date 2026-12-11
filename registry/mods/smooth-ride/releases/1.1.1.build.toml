@@ -1,0 +1,11 @@
+# Build record written by CI. Signed by the registry key.
+mod = "smooth-ride"
+version = "1.1.1"
+method = "published"
+release_sha256 = "38f35f469a3101c90eba4505ad2400ae7d75949ad4ff5c5fce559fab890c830f"
+artifact_paths = ["42/media/java/SmoothRide.jar"]
+artifact_sha256 = ["d2d8626e5aca5c8bcd24228d280ad27d8ed3ce88cabcec670448a6651a809390"]
+built_at = "2026-12-11T12:50:53Z"
+builders = ["github-ubuntu-24.04", "github-ubuntu-22.04"]
+scan_sha256 = "ca50d2dac847c3e2fa0345ec7000de858dd4651cb78dd02b30f202b1550539c4"
+hard_findings = []

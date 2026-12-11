@@ -1,0 +1,9 @@
+jar 0: d2d8626e5aca5c8bcd24228d280ad27d8ed3ce88cabcec670448a6651a809390, 14 classes, 0 hard, 8 soft findings
+  SOFT  files  com.druid.smoothride.Config: accesses files (java.io.File); accesses files (java.io.FileInputStream); accesses files (java.io.FileOutputStream)
+  SOFT  files  com.druid.smoothride.Engine: accesses files (java.io.File)
+  SOFT  files  com.druid.smoothride.Trace: accesses files (java.io.File); accesses files (java.io.FileOutputStream)
+  SOFT  lua  com.druid.smoothride.LuaApi: Lua can call its @LuaMethod methods
+  SOFT  reflection  com.druid.smoothride.Config: uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
+  SOFT  reflection  com.druid.smoothride.Engine: uses method handles (java.lang.invoke.MethodHandles); uses method handles (java.lang.invoke.MethodHandles$Lookup); uses reflection (java.lang.reflect.Constructor); uses reflection (java.lang.reflect.Method)
+  SOFT  reflection  com.druid.smoothride.LuaApi: uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
+  SOFT  reflection  com.druid.smoothride.Trace: uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
