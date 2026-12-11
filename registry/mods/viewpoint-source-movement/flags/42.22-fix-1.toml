@@ -1,0 +1,7 @@
+mod = "viewpoint-source-movement"
+version = "42.22-fix"
+severity = "info"
+status = "open"
+description = "Multiplayer servers: with this mod on the server, any client weakens the anti-cheat for itself. The server trusts the jump height the client reports, so a modified client can move through walls, doors and windows (also into safehouses), and the speed check is relaxed to the sandbox mpSpeedLimit (0 turns it off). Not malicious; server admins should know before enabling it."
+reported_by = "smokerdoker"
+reported_at = "2026-12-11T14:26:39Z"
