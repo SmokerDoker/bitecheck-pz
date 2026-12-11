@@ -1,0 +1,8 @@
+jar 0: 092b05256b7b560670b7d7eaf3e322c656fd4949fc940bd926f8e61697ac6480, 25 classes, 0 hard, 7 soft findings
+  SOFT  files  com.druid.zombiesync.Config: accesses files (java.io.File); accesses files (java.io.FileInputStream); accesses files (java.io.FileOutputStream)
+  SOFT  files  com.druid.zombiesync.Engine: accesses files (java.io.File)
+  SOFT  lua  com.druid.zombiesync.LuaApi: Lua can call its @LuaMethod methods
+  SOFT  reflection  com.druid.zombiesync.Config: uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
+  SOFT  reflection  com.druid.zombiesync.Engine: uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
+  SOFT  reflection  com.druid.zombiesync.LuaApi: uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
+  SOFT  reflection  com.druid.zombiesync.Players: uses method handles (java.lang.invoke.MethodHandles); uses method handles (java.lang.invoke.MethodHandles$Lookup); uses reflection (java.lang.reflect.Field)
