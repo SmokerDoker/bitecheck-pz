@@ -1,0 +1,8 @@
+mod = "mass-momentum-ragdolls"
+version = "1.0.5"
+build_sha256 = "ca147d34c4e6981eff00507319fd6ddc84289741afa7bb861731d2b4a7af4c28"
+reviewer = "smokerdoker"
+verdict = "approve"
+scope = "full"
+reviewed_at = "2026-12-11T15:15:24Z"
+notes = "Full review of the source at v1.0.5 (10 files, 870 lines); CI build equals the Workshop jar. Three patches drop only the multiplayer branch of canRagdoll, getOptionUsePhysicsHitReaction and canUseCurrentPoseForCorpse. CoopServerAgent is the same code as in mass-momentum-vehicles (comments differ): the game's ZombieBuddy agent argument with policy=deny-new for the hosted co-op server via an argfile in the temp dir. Reflection: constant names (ZomboidFileSystem, ActiveMods, Core option field, own DevBuild/preload classes). No Lua, packets or network. Weakness (not malice): fixed argfile name in a shared /tmp on Linux."
