@@ -1,0 +1,8 @@
+mod = "viewpoint-source-movement"
+version = "42.22-fix"
+build_sha256 = "f3f6a611dd6b4671eadd7f1a31b6c848dca5aae305842d4a95da4398c422f03d"
+reviewer = "smokerdoker"
+verdict = "approve"
+scope = "full"
+reviewed_at = "2026-12-11T14:26:22Z"
+notes = "Reviewed for malicious code: Server, Net, Remote, LuaApi, ModAnims, Viewpoint and every reflection site read fully, movement physics skimmed; CI build equals the Workshop jar. Nothing malicious: no file writes, network beyond the game's client/server commands, processes or dynamic code; reflection on constant game and Viewpoint fields; ModAnims only resolves animation asset paths. Server warning (security weakness, not malice): with the mod's Java on a server, Server.report() trusts the client-reported height up to 2 levels off the server position, so a modified client can pass walls, doors and windows (incl. safehouses) through AntiCheatNoClip; AntiCheatSpeed is relaxed to mpSpeedLimit (default 60, 0 = off) for any client that sends 'hello'; its state reports are filtered out of cmd.txt (in memory only). See the info flag."
