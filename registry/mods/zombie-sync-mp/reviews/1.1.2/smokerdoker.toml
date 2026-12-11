@@ -1,0 +1,8 @@
+mod = "zombie-sync-mp"
+version = "1.1.2"
+build_sha256 = "b08d20f2a15dece1fd8931fcf052a4a4e7f83efadd7f0b03e2558ad41f732c7e"
+reviewer = "smokerdoker"
+verdict = "approve"
+scope = "full"
+reviewed_at = "2026-12-11T12:53:07Z"
+notes = "Full review of the source at v1.1.2 (11 files); jar matches source (javap). Files: only ZombieSyncMP.properties in the game's cache dir (fallback ~/Zomboid). Reflection: publicLookup/getField on constant public members (42.21/42.22 compatibility), read only; other method handles are string concat and lambdas. Lua: ZombieSync_status/get/set with fixed keys and clamped values. MP: client-only, no new packets; higher send rates within a budget, a time stamp in the low bits of the facing angle. Correctness: patches on game networking internals can break with game updates."
