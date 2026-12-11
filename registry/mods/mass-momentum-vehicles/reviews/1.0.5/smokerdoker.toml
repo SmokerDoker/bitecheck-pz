@@ -1,0 +1,8 @@
+mod = "mass-momentum-vehicles"
+version = "1.0.5"
+build_sha256 = "70ee1d4672abc89926d5f6babfa3077b71bd6deff9e51c17de2c991e293c2c0b"
+reviewer = "smokerdoker"
+verdict = "approve"
+scope = "full"
+reviewed_at = "2026-12-11T15:12:27Z"
+notes = "Reviewed for malicious code: entry points, NativePatch, CoopServerAgent, VehicleCfg, LuaRegistry and every reflection site read fully, physics patches skimmed; CI build equals the Workshop jar. Files: reads ~/Zomboid/vehicle-physics.cfg and its own defaults/presets; writes mass-momentum-coop-server.args to the temp dir. network finding is CodeSource.getLocation (own jar folder), no connections. Co-op hosting: copies the game's ZombieBuddy agent argument with policy=deny-new to the hosted server through that argfile. Hard 'native' covered by the exception. Weaknesses (not malice): fixed argfile name in a shared /tmp on Linux; the Lua treeHit server command has no rate limit, so a modified client can fell nearby trees. Correctness: 38 patches on game internals; the native patch stops if PZBullet64.dll changes."
