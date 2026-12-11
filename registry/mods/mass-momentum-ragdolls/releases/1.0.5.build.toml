@@ -1,0 +1,11 @@
+# Build record written by CI. Signed by the registry key.
+mod = "mass-momentum-ragdolls"
+version = "1.0.5"
+method = "workshop"
+release_sha256 = "b52d62435dc2e0abfd5b71f3e7c4bdefb511650ee2b5e4d5268d81389be79c6b"
+artifact_paths = ["mods/LabRagdollMP/42/media/java/LabRagdollMP.jar"]
+artifact_sha256 = ["41d1ed78b98eee0fd1e163cce07a48cc48b26769b507cf6acf6fcc2f3fc58052"]
+built_at = "2026-12-11T13:53:23Z"
+builders = ["github-ubuntu-24.04", "github-ubuntu-22.04"]
+scan_sha256 = "24c65536a8432fb7bbfe611f9ce001965dce4b87684bb902e3fffefe93416d7f"
+hard_findings = []

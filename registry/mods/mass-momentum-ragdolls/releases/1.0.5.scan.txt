@@ -1,0 +1,9 @@
+jar 0: 41d1ed78b98eee0fd1e163cce07a48cc48b26769b507cf6acf6fcc2f3fc58052, 12 classes, 0 hard, 8 soft findings
+  SOFT  files  pz.labragdoll.CoopServerAgent: accesses files (java.io.File); accesses files (java.nio.file.Files)
+  SOFT  reflection  pz.labragdoll.CoopServerAgent: uses reflection (java.lang.reflect.Field); uses reflection (java.lang.reflect.Method); uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles); +1 more
+  SOFT  reflection  pz.labragdoll.LabGate: uses reflection (java.lang.reflect.Field); uses reflection (java.lang.reflect.Method); uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles); +1 more
+  SOFT  reflection  pz.labragdoll.Log: looks up classes by name (java.lang.Class.forName)
+  SOFT  reflection  pz.labragdoll.Main: uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles); looks up classes by name (java.lang.Class.forName)
+  SOFT  reflection  pz.labragdoll.Patch_Core_usePhysicsHitReaction$Impl: uses reflection (java.lang.reflect.Field); uses reflection (java.lang.reflect.Method); uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
+  SOFT  reflection  pz.labragdoll.Patch_IsoGameCharacter_canRagdoll$Impl: uses reflection (java.lang.reflect.Method); uses reflection (java.lang.reflect.Field); uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles); +1 more
+  SOFT  reflection  pz.labragdoll.Patch_corpsePose$Impl: uses reflection (java.lang.reflect.Method); uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
