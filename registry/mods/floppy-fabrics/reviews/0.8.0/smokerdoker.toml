@@ -1,0 +1,8 @@
+mod = "floppy-fabrics"
+version = "0.8.0"
+build_sha256 = "9dc1cc902d6e6072dc4718ae5979e2bde5eefd726b2b2ae5faeb12b0f3fbd080"
+reviewer = "smokerdoker"
+verdict = "approve"
+scope = "full"
+reviewed_at = "2026-12-11T14:04:09Z"
+notes = "Entry points and every sensitive-API file read fully (LayerGuard, FlagRegistry, DoorSheets, WindSwayCompat, RenderStateProbe, LuaApi), cloth math skimmed; CI build equals the Workshop jar. Files: read-only media/floppyfabrics/*.json of active mods. Lua: 26 setters for clamped numbers/booleans. Reflection: constant names (IsoDoor.curtainInside, renderer state fields, WindSway BatchSequencer); other method handles are string concat, records and lambdas. Hard 'unsafe' covered by the exception. Correctness: the retransform re-applies other mods' ZombieBuddy patches on FBORenderCell."
