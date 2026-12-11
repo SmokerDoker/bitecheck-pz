@@ -1,0 +1,18 @@
+jar 0: cb034df8ee1658317bdb760e4991846cc3b166febbe094d255cb18de8a2f0d6d, 64 classes, 0 hard, 17 soft findings
+  SOFT  files  sourcemove.ModAnims: accesses files (java.io.File)
+  SOFT  lua  sourcemove.LuaApi: Lua can call its @LuaMethod methods
+  SOFT  reflection  sourcemove.Collide: uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
+  SOFT  reflection  sourcemove.Floors: uses reflection (java.lang.reflect.Field); uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
+  SOFT  reflection  sourcemove.Floors$1: uses reflection (java.lang.reflect.Field)
+  SOFT  reflection  sourcemove.Log: uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
+  SOFT  reflection  sourcemove.LuaApi: uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
+  SOFT  reflection  sourcemove.Mover: uses reflection (java.lang.reflect.Field); uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
+  SOFT  reflection  sourcemove.Net: uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
+  SOFT  reflection  sourcemove.Props: uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
+  SOFT  reflection  sourcemove.Remote: uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
+  SOFT  reflection  sourcemove.Server: uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
+  SOFT  reflection  sourcemove.Status: uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
+  SOFT  reflection  sourcemove.Viewpoint: uses reflection (java.lang.reflect.Field); uses reflection (java.lang.reflect.Method); uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles); +1 more
+  SOFT  reflection  sourcemove.Windows: uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
+  SOFT  reflection  sourcemove.Wire: uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
+  SOFT  reflection  sourcemove.Zombies: uses reflection (java.lang.reflect.Field); uses method handles (java.lang.invoke.MethodHandles$Lookup); uses method handles (java.lang.invoke.MethodHandles)
