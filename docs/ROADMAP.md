@@ -88,3 +88,8 @@ Last audit of concept against code: 2026-11-26.
 
 - [ ] Optional isolation at operating system level, for dedicated servers (container with its own user, only
   game ports, no outgoing network) and for player PCs (sandboxed start), with an indicator in the start window
+- [ ] Other games with Java mods, first Minecraft (Fabric, Forge, NeoForge). Scanner, signatures, registry,
+  reproducible builds and reviews carry over. New: a check before the mod loader of each launcher instead of
+  ZombieBuddy; nested jars (jar-in-jar) scanned recursively instead of a hard finding; builds that remap against
+  mappings; Modrinth and CurseForge instead of the Steam Workshop; the game-class check against the Minecraft
+  server jar

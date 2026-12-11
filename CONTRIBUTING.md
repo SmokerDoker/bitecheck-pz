@@ -87,6 +87,8 @@ A Java mod runs with the player's rights. What a malicious one would do — stea
 
 **Decide:** approve when the code matches its description and every finding is explained (the notes say what you checked and how you explained the findings, correctness risks included); reject when something is wrong but not malicious, e.g. unexplained file access outside `~/Zomboid`; flag on real suspicion of malice.
 
+A review looks for malicious code, not for every security weakness. A mod that is honest but weak (for example a server part that trusts what clients report, so a modified client can get around the anti-cheat) is approved: describe the weakness in the notes and add an info flag (`bcz flag <mod> --severity info --notes "..."`), which players and server admins see next to the verified entry without losing the approval.
+
 ## 3. Work on BiteCheck itself (developers)
 
 - Open an issue before starting larger changes, so we can agree on the approach.
