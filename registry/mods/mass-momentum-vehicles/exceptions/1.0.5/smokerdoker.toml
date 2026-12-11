@@ -1,0 +1,7 @@
+# A trusted reviewer accepts the scanner's hard findings of this release.
+mod = "mass-momentum-vehicles"
+version = "1.0.5"
+build_sha256 = "70ee1d4672abc89926d5f6babfa3077b71bd6deff9e51c17de2c991e293c2c0b"
+reviewer = "smokerdoker"
+rules = ["native"]
+reason = "NativePatch (Windows only) calls kernel32 GetModuleHandleA(\"PZBullet64.dll\") and VirtualProtect, finds the constant 6000.0 in the loaded image only next to 5 neighbouring tuning constants (refuses on more than one match) and writes the fixed value 500000.0, restoring page protection; all functions, arguments and values are constants, the file on disk is not changed."
