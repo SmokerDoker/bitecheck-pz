@@ -87,7 +87,12 @@ Last audit of concept against code: 2026-11-26.
 ## 7. Last, as a separate project
 
 - [ ] Optional isolation at operating system level, for dedicated servers (container with its own user, only
-  game ports, no outgoing network) and for player PCs (sandboxed start), with an indicator in the start window
+  game ports, no outgoing network) and for player PCs (sandboxed start), with an indicator in the start window.
+  Planned for certain. Order: server container first (most damage contained for little effort), then a sandboxed
+  start on Linux (bubblewrap), macOS (`sandbox-exec`), Windows last and best effort (GPU, Steam IPC and overlays
+  get in the way). Mods share the game's JVM, so this isolates the whole game, not single mods: it protects files
+  outside the game and `~/Zomboid`, other programs and outgoing network, but not saves, other mods, the Steam
+  account through the Steam API (e.g. Workshop uploads) or multiplayer abuse. The start window says what is covered
 - [ ] Other games with Java mods, first Minecraft (Fabric, Forge, NeoForge). Scanner, signatures, registry,
   reproducible builds and reviews carry over. New: a check before the mod loader of each launcher instead of
   ZombieBuddy; nested jars (jar-in-jar) scanned recursively instead of a hard finding; builds that remap against
